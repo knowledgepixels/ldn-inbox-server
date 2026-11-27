@@ -1,4 +1,4 @@
-FROM node:18-alpine3.20
+FROM node:22.23.5-alpine3.24
 
 ENV NODE_ENV=production
 
