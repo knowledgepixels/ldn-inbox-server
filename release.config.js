@@ -4,6 +4,7 @@ docker push --all-tags "$IMAGE_NAME"
 `
 let config = require('semantic-release-preconfigured-conventional-commits');
 config.tagFormat = 'v${version}'
+config.branches = ['release']
 config.plugins.push(
     [
         "@semantic-release/npm",
