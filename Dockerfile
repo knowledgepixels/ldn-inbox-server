@@ -10,7 +10,7 @@ COPY ecosystem.config.js-example ./ecosystem.config.js
 
 COPY package.json yarn.lock ./
 
-RUN yarn install --frozen-lockfile && npm install -g pm2
+RUN yarn install --frozen-lockfile && npm install -g pm2@7.1.2
 
 COPY . .
 
