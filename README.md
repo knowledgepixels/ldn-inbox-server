@@ -291,11 +291,11 @@ JavaScript object.
 Pull 
 
 ```
-docker pull knowledgepixels/ldn-inbox-server:latest
+docker pull nanopub/ldn-inbox-server:latest
 ```
 
 ```
-docker run -p 8000:8000 knowledgepixels/ldn-inbox-server:latest
+docker run -p 8000:8000 nanopub/ldn-inbox-server:latest
 ```
 
 Post a notification:
@@ -324,7 +324,7 @@ docker run -d --name ldn-inbox --restart unless-stopped \
   -v ldn-error:/app/error \
   -v ldn-outbox:/app/outbox \
   -v ldn-public:/app/public \
-  knowledgepixels/ldn-inbox-server:latest
+  nanopub/ldn-inbox-server:latest
 ```
 
 The port is bound to `127.0.0.1` so the server is only reachable through a
