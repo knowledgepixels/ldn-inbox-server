@@ -1,4 +1,4 @@
-FROM node:22.23.5-alpine3.24
+FROM node:26.13.1-alpine3.24
 
 ENV NODE_ENV=production
 
@@ -10,7 +10,7 @@ COPY ecosystem.config.js-example ./ecosystem.config.js
 
 COPY package.json yarn.lock ./
 
-RUN yarn install --frozen-lockfile && npm install -g pm2@7.1.2
+RUN npm install -g yarn@1.22.22 pm2@7.1.2 && yarn install --frozen-lockfile --ignore-engines
 
 COPY . .
 
