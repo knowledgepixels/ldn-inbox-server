@@ -8,3 +8,4 @@ Dockerfile
 ecosystem.config.js
 output/*.jsonld
 inbox/*.jsonld
+.env-production

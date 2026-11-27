@@ -291,11 +291,11 @@ JavaScript object.
 Pull 
 
 ```
-docker pull hochstenbach/ldn-inbox-server:v0.0.1
+docker pull knowledgepixels/ldn-inbox-server:latest
 ```
 
 ```
-docker run -p 8000:8000 hochstenbach/ldn-inbox-server:v0.0.1
+docker run -p 8000:8000 knowledgepixels/ldn-inbox-server:latest
 ```
 
 Post a notification:
@@ -305,6 +305,30 @@ curl -X POST -H 'Content-Type: application/ld+json' --data-binary '@examples/off
 ```
 
 Check the inbox: http://localhost:8000/inbox/
+
+### Persistent data
+
+Copy `.env-production-example` to `.env-production` and set at least
+`LDN_SERVER_BASEURL` to the public URL of the server. Values in this file
+override the defaults built into the image. Write plain values without quotes:
+`--env-file` passes them through literally.
+
+Keep the inbox data in named volumes, so it survives container upgrades and
+restarts:
+
+```
+docker run -d --name ldn-inbox --restart unless-stopped \
+  --env-file .env-production \
+  -p 127.0.0.1:8000:8000 \
+  -v ldn-inbox:/app/inbox \
+  -v ldn-error:/app/error \
+  -v ldn-outbox:/app/outbox \
+  -v ldn-public:/app/public \
+  knowledgepixels/ldn-inbox-server:latest
+```
+
+The port is bound to `127.0.0.1` so the server is only reachable through a
+reverse proxy on the same host.
 
 ## See also
 
