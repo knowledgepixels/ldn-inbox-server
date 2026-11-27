@@ -8,9 +8,9 @@ COPY .env-docker ./.env
 
 COPY ecosystem.config.js-example ./ecosystem.config.js
 
-COPY package*.json ./
+COPY package.json yarn.lock ./
 
-RUN npm install && npm install -g pm2
+RUN yarn install --frozen-lockfile && npm install -g pm2
 
 COPY . .
 
